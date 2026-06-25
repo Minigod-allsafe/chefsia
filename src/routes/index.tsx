@@ -5,421 +5,386 @@ import {
   Sparkles,
   Check,
   Star,
-  Clock,
-  Award,
   ArrowRight,
-  MessageSquare,
-  CalendarDays,
-  Video,
-  TrendingUp,
   Brain,
-  UtensilsCrossed,
   Shield,
   Zap,
   PlayCircle,
+  BarChart3,
+  Users,
+  Bell,
+  TrendingUp,
+  Clock,
+  DollarSign,
+  Lock,
+  Menu,
+  X,
+  Twitter,
+  Linkedin,
+  Github,
+  ChevronDown,
 } from "lucide-react";
-import heroChef from "@/assets/hero-chef.jpg";
-import { IngredientsBackground } from "@/components/IngredientsBackground";
-import slide1 from "@/assets/carousel/slide-1.png";
-import slide2 from "@/assets/carousel/slide-2.png";
-import slide3 from "@/assets/carousel/slide-3.png";
-import slide4 from "@/assets/carousel/slide-4.png";
-import slide5 from "@/assets/carousel/slide-5.png";
-import slide6 from "@/assets/carousel/slide-6.png";
-import slide7 from "@/assets/carousel/slide-7.png";
-
-const CAROUSEL_SLIDES = [
-  { src: slide1, alt: "ChefIA — Un chef privé 24h/24" },
-  { src: slide2, alt: "ChefIA — Inspiration culinaire illimitée" },
-  { src: slide3, alt: "ChefIA travaille pour vous 24h/24" },
-  { src: slide4, alt: "ChefIA — Recettes personnalisées" },
-  { src: slide5, alt: "ChefIA — Apprenez avec les pros" },
-  { src: slide6, alt: "ChefIA — Disponible partout" },
-  { src: slide7, alt: "ChefIA — Démarrer gratuitement" },
-];
-
-const HERO_BENEFITS = [
-  "Recettes personnalisées",
-  "Assistance instantanée",
-  "Plans de repas intelligents",
-  "Techniques professionnelles",
-  "Disponible 24h/24",
-  "Débutant à expert",
-];
-
-const STEPS = [
-  {
-    n: "01",
-    icon: MessageSquare,
-    title: "Décrivez vos goûts",
-    text: "Indiquez vos préférences, allergies, objectifs ou les ingrédients que vous avez sous la main.",
-  },
-  {
-    n: "02",
-    icon: Brain,
-    title: "ChefIA crée votre expérience",
-    text: "L'IA génère instantanément des recettes, des conseils et des plans de repas pensés pour vous.",
-  },
-  {
-    n: "03",
-    icon: UtensilsCrossed,
-    title: "Cuisinez avec confiance",
-    text: "Suivez les instructions pas à pas et progressez comme avec un véritable chef personnel.",
-  },
-];
-
-const FEATURES = [
-  { icon: UtensilsCrossed, title: "Recettes personnalisées", text: "Des idées adaptées à vos goûts, votre niveau et vos contraintes." },
-  { icon: Brain, title: "Assistant culinaire intelligent", text: "Posez vos questions et recevez des réponses précises en quelques secondes." },
-  { icon: CalendarDays, title: "Planificateur de repas", text: "Organisez votre semaine, vos courses et vos menus en quelques clics." },
-  { icon: Video, title: "Formations vidéo premium", text: "Apprenez les techniques signées par des chefs professionnels." },
-  { icon: Zap, title: "Disponible 24h/24", text: "Votre assistant cuisine ne dort jamais — il est là quand vous l'êtes." },
-  { icon: TrendingUp, title: "Progression continue", text: "Suivez votre évolution et développez de nouvelles compétences chaque semaine." },
-];
-
-const TESTIMONIALS = [
-  { quote: "Interface simple et intuitive — j'ai compris en 30 secondes.", name: "Camille R.", role: "Cheffe à domicile · Paris" },
-  { quote: "Des conseils personnalisés comme si un vrai chef m'écoutait.", name: "Thomas L.", role: "Pâtissier amateur · Lyon" },
-  { quote: "Un gain de temps énorme pour planifier la semaine.", name: "Sofia M.", role: "Foodie · Marseille" },
-  { quote: "Inspiration culinaire illimitée, je ne tourne plus en rond.", name: "Antoine D.", role: "Passionné · Bordeaux" },
-  { quote: "Disponible à tout moment, même à minuit avant l'apéro.", name: "Léa B.", role: "Étudiante · Nantes" },
-  { quote: "Une vraie expérience premium, on sent la qualité.", name: "Yann P.", role: "Restaurateur · Lille" },
-];
+import { useState } from "react";
 
 export const Route = createFileRoute("/")({
   component: Landing,
 });
 
+const NAV = [
+  { label: "Accueil", href: "#top" },
+  { label: "Fonctionnalités", href: "#features" },
+  { label: "Tarification", href: "#pricing" },
+  { label: "Blog", href: "#blog" },
+  { label: "Contact", href: "#contact" },
+];
+
+const FEATURES = [
+  { icon: Zap, title: "Automatisation", text: "Automatisez vos tâches répétitives et libérez du temps pour ce qui compte vraiment." },
+  { icon: Brain, title: "Intelligence artificielle", text: "Des modèles IA de pointe au service de votre productivité quotidienne." },
+  { icon: Shield, title: "Sécurité avancée", text: "Chiffrement de bout en bout, conformité RGPD et audits réguliers." },
+  { icon: BarChart3, title: "Tableaux analytiques", text: "Visualisez vos données clés en temps réel avec des dashboards modernes." },
+  { icon: Users, title: "Collaboration d'équipe", text: "Travaillez ensemble, partagez et progressez — sans friction." },
+  { icon: Bell, title: "Notifications temps réel", text: "Restez informé instantanément des événements importants." },
+];
+
+const BENEFITS = [
+  { icon: Clock, title: "Gain de temps", text: "Jusqu'à 12h économisées par semaine grâce à l'automatisation intelligente." },
+  { icon: DollarSign, title: "Réduction des coûts", text: "Diminuez vos dépenses opérationnelles de 35% en moyenne." },
+  { icon: TrendingUp, title: "Productivité accrue", text: "Vos équipes livrent 2x plus vite avec moins d'efforts." },
+  { icon: Lock, title: "Sécurité renforcée", text: "Une infrastructure de niveau bancaire, certifiée SOC 2." },
+];
+
+const TESTIMONIALS = [
+  { quote: "Une plateforme premium qui a transformé notre productivité du jour au lendemain.", name: "Camille Rousseau", role: "CEO · Northwave" },
+  { quote: "L'IA est bluffante. C'est devenu indispensable pour toute mon équipe.", name: "Thomas Leclerc", role: "CTO · Beacon Labs" },
+  { quote: "Le meilleur investissement SaaS de l'année. Interface impeccable.", name: "Sofia Marchetti", role: "COO · Lumen Studio" },
+];
+
+const PLANS = [
+  {
+    name: "Gratuit",
+    price: "0€",
+    period: "/ mois",
+    desc: "Pour découvrir la plateforme.",
+    features: ["1 utilisateur", "Fonctionnalités essentielles", "Support communautaire", "1 projet actif"],
+    cta: "Commencer",
+    highlighted: false,
+  },
+  {
+    name: "Pro",
+    price: "29€",
+    period: "/ mois",
+    desc: "Pour les équipes en croissance.",
+    features: ["Jusqu'à 10 utilisateurs", "IA avancée illimitée", "Tableaux analytiques", "Support prioritaire", "Intégrations Stripe & API"],
+    cta: "Essai 14 jours",
+    highlighted: true,
+  },
+  {
+    name: "Enterprise",
+    price: "Sur mesure",
+    period: "",
+    desc: "Pour les grandes organisations.",
+    features: ["Utilisateurs illimités", "SSO & SAML", "SLA 99,99%", "Account manager dédié", "Sécurité & conformité"],
+    cta: "Nous contacter",
+    highlighted: false,
+  },
+];
+
+const FAQS = [
+  { q: "Comment fonctionne l'essai gratuit ?", a: "Vous bénéficiez de 14 jours d'accès complet au plan Pro, sans carte bancaire. Vous pouvez annuler à tout moment." },
+  { q: "Mes données sont-elles sécurisées ?", a: "Oui. Toutes les données sont chiffrées en transit (TLS 1.3) et au repos (AES-256). Nous sommes conformes RGPD et SOC 2." },
+  { q: "Puis-je changer de plan à tout moment ?", a: "Absolument. Vous pouvez passer à un plan supérieur ou inférieur depuis votre tableau de bord, sans interruption." },
+  { q: "Proposez-vous des intégrations ?", a: "Oui : Stripe, Slack, Zapier, Google Workspace, et une API REST complète pour vos intégrations sur mesure." },
+  { q: "Comment puis-je obtenir de l'aide ?", a: "Notre support est disponible 24/7 par chat sur tous les plans payants. Le plan Enterprise inclut un account manager dédié." },
+];
+
 function Landing() {
+  const [navOpen, setNavOpen] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* Nav */}
-      <header className="absolute top-0 z-30 w-full">
-        <div className="container-app flex items-center justify-between py-5">
-          <div className="flex items-center gap-2 font-display text-2xl font-semibold tracking-tight">
-            <ChefHat className="h-6 w-6 text-primary" />
-            <span>Chef <span className="text-gradient-gold">IA</span></span>
-          </div>
-          <nav className="flex items-center gap-2 sm:gap-4">
-            <a href="#how" className="hidden text-sm text-muted-foreground hover:text-foreground sm:inline">
-              Comment ça marche
-            </a>
-            <a href="#features" className="hidden text-sm text-muted-foreground hover:text-foreground sm:inline">
-              Fonctionnalités
-            </a>
-            <Link to="/pricing" className="hidden text-sm text-muted-foreground hover:text-foreground sm:inline">
-              Tarifs
-            </Link>
-            <Link to="/login" className="text-sm text-muted-foreground hover:text-foreground">
+    <div id="top" className="min-h-screen bg-background text-foreground">
+      {/* ============ NAVBAR ============ */}
+      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl">
+        <div className="container-app flex h-16 items-center justify-between">
+          <Link to="/" className="flex items-center gap-2 font-display text-xl font-semibold text-ink">
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-violet shadow-glow">
+              <ChefHat className="h-4 w-4 text-white" />
+            </span>
+            Chef<span className="text-gradient-violet">IA</span>
+          </Link>
+
+          <nav className="hidden items-center gap-8 lg:flex">
+            {NAV.map((n) => (
+              <a key={n.label} href={n.href} className="text-sm text-muted-foreground transition hover:text-ink">
+                {n.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="hidden items-center gap-3 lg:flex">
+            <Link to="/login" className="text-sm text-muted-foreground transition hover:text-ink">
               Connexion
             </Link>
             <Link to="/signup">
-              <Button size="sm" className="shadow-glow">Commencer</Button>
+              <Button size="sm" className="bg-gradient-violet text-white shadow-glow hover:opacity-95">
+                Commencer gratuitement
+              </Button>
             </Link>
-          </nav>
+          </div>
+
+          <button
+            type="button"
+            aria-label={navOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            onClick={() => setNavOpen((v) => !v)}
+            className="grid h-10 w-10 place-items-center rounded-lg border border-border lg:hidden"
+          >
+            {navOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
+        {navOpen && (
+          <div className="border-t border-border/60 bg-background lg:hidden">
+            <div className="container-app flex flex-col gap-1 py-4">
+              {NAV.map((n) => (
+                <a
+                  key={n.label}
+                  href={n.href}
+                  onClick={() => setNavOpen(false)}
+                  className="rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-ink"
+                >
+                  {n.label}
+                </a>
+              ))}
+              <Link to="/login" className="rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-ink">
+                Connexion
+              </Link>
+              <Link to="/signup" className="mt-2">
+                <Button className="w-full bg-gradient-violet text-white">Commencer gratuitement</Button>
+              </Link>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* ============ HERO ============ */}
-      <section className="relative isolate overflow-hidden pt-32 pb-20 sm:pt-40">
-        <img
-          src={heroChef}
-          alt="Chef cuisinant un plat raffiné"
-          width={1536}
-          height={1024}
-          className="absolute inset-0 -z-10 h-full w-full object-cover opacity-30"
-        />
-        <div
-          className="absolute inset-0 -z-10"
-          style={{
-            background:
-              "radial-gradient(ellipse at top, oklch(0.74 0.19 48 / 0.18), transparent 60%), linear-gradient(180deg, oklch(0.12 0.005 80 / 0.75) 0%, oklch(0.12 0.005 80 / 0.99) 100%)",
-          }}
-        />
-        <IngredientsBackground count={22} className="-z-10" />
+      <section className="relative overflow-hidden py-24 sm:py-32">
+        <div className="container-app text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-primary">
+            <Sparkles className="h-3.5 w-3.5" /> Nouveau · IA Culinaire Premium
+          </span>
 
-        <div className="container-app grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
-          {/* Left — copy */}
-          <div className="text-center lg:text-left">
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-primary backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5" /> IA Culinaire Premium
-            </span>
+          <h1 className="hero-title mt-6 font-display">
+            Votre <span className="text-gradient-violet">chef personnel</span>
+            <br className="hidden sm:block" /> propulsé par l'intelligence artificielle.
+          </h1>
 
-            <h1 className="hero-title mt-6 font-display">
-              Votre <span className="italic text-gradient-gold">chef personnel</span> disponible 24h/24 grâce à l'intelligence artificielle.
-            </h1>
-
-            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg lg:mx-0">
-              Obtenez instantanément des recettes personnalisées, des plans de repas intelligents,
-              des conseils de chefs professionnels et un accompagnement adapté à votre niveau —
-              en quelques secondes.
-            </p>
-
-            {/* Benefits checklist */}
-            <ul className="mx-auto mt-7 grid max-w-xl grid-cols-1 gap-x-6 gap-y-2.5 text-sm sm:grid-cols-2 lg:mx-0">
-              {HERO_BENEFITS.map((b) => (
-                <li key={b} className="flex items-center gap-2 text-foreground/90">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/15 ring-1 ring-primary/30">
-                    <Check className="h-3 w-3 text-primary" />
-                  </span>
-                  {b}
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-              <Link to="/signup">
-                <Button size="lg" className="group h-12 px-7 text-base shadow-glow">
-                  Commencer gratuitement
-                  <ArrowRight className="ml-1 h-4 w-4 transition group-hover:translate-x-0.5" />
-                </Button>
-              </Link>
-              <a href="#how">
-                <Button size="lg" variant="outline" className="h-12 border-primary/30 px-7 text-base hover:bg-primary/5">
-                  <PlayCircle className="mr-1 h-4 w-4" />
-                  Voir une démonstration
-                </Button>
-              </a>
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs uppercase tracking-[0.15em] text-muted-foreground lg:justify-start">
-              <span className="flex items-center gap-1.5"><Star className="h-3.5 w-3.5 fill-primary text-primary" /> 4,9/5 · 2 400 chefs</span>
-              <span className="hidden sm:inline">·</span>
-              <span className="flex items-center gap-1.5"><Shield className="h-3.5 w-3.5 text-primary" /> Sans engagement</span>
-            </div>
-          </div>
-
-          {/* Right — product showcase */}
-          <div className="relative mx-auto w-full max-w-xl">
-            <div
-              className="absolute -inset-6 -z-10 rounded-[2rem] opacity-60 blur-3xl"
-              style={{ background: "radial-gradient(60% 60% at 50% 40%, oklch(0.74 0.19 48 / 0.45), transparent 70%)" }}
-            />
-            <div className="rounded-3xl border border-border/60 bg-card/70 p-3 shadow-premium backdrop-blur-xl">
-              {/* Window chrome */}
-              <div className="flex items-center justify-between px-3 py-2">
-                <div className="flex gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-destructive/70" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-primary/70" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-accent/70" />
-                </div>
-                <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">chefia.app</span>
-                <span className="text-[10px] text-primary">● en ligne</span>
-              </div>
-
-              {/* Chat */}
-              <div className="space-y-3 rounded-2xl bg-background/70 p-5 ring-1 ring-border/50">
-                <div className="flex items-start gap-3">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
-                    <span className="text-xs">VO</span>
-                  </div>
-                  <div className="rounded-2xl rounded-tl-sm bg-muted/60 px-4 py-2.5 text-sm">
-                    J'ai du saumon, des asperges et 20 min. Tu me proposes quoi ?
-                  </div>
-                </div>
-                <div className="flex items-start justify-end gap-3">
-                  <div className="rounded-2xl rounded-tr-sm bg-gradient-to-br from-primary to-accent px-4 py-2.5 text-sm text-primary-foreground shadow-glow">
-                    Saumon snacké, asperges glacées au beurre noisette, écume citronnée. Prêt en 18 min — je t'envoie la recette.
-                  </div>
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary ring-1 ring-primary/40">
-                    <ChefHat className="h-4 w-4" />
-                  </div>
-                </div>
-
-                {/* Mini dashboard cards */}
-                <div className="mt-4 grid grid-cols-3 gap-2">
-                  <div className="rounded-xl border border-border/50 bg-card/70 p-3">
-                    <UtensilsCrossed className="h-4 w-4 text-primary" />
-                    <div className="mt-2 text-[10px] uppercase tracking-wider text-muted-foreground">Recette</div>
-                    <div className="text-sm font-medium">Saumon 18′</div>
-                  </div>
-                  <div className="rounded-xl border border-border/50 bg-card/70 p-3">
-                    <CalendarDays className="h-4 w-4 text-primary" />
-                    <div className="mt-2 text-[10px] uppercase tracking-wider text-muted-foreground">Semaine</div>
-                    <div className="text-sm font-medium">7 menus</div>
-                  </div>
-                  <div className="rounded-xl border border-border/50 bg-card/70 p-3">
-                    <Video className="h-4 w-4 text-primary" />
-                    <div className="mt-2 text-[10px] uppercase tracking-wider text-muted-foreground">Cours</div>
-                    <div className="text-sm font-medium">+120 vidéos</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Floating badge */}
-            <div className="absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-primary/40 bg-background/90 px-4 py-2 text-xs shadow-glow backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
-              <span>Réponse moyenne : <strong className="text-primary">1,4 s</strong></span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============ COMMENT ÇA MARCHE ============ */}
-      <section id="how" className="container-app relative py-24">
-        <div className="text-center">
-          <span className="text-xs uppercase tracking-[0.2em] text-primary">— En 3 étapes</span>
-          <h2 className="mt-4 font-display text-4xl sm:text-5xl">Comment ça marche ?</h2>
-          <p className="mx-auto mt-4 max-w-xl text-base text-muted-foreground">
-            Démarrer prend moins d'une minute. Sans carte bancaire, sans engagement.
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
+            Recettes personnalisées, plans de repas intelligents et accompagnement de chefs professionnels —
+            une plateforme SaaS premium disponible 24h/24, partout dans le monde.
           </p>
-        </div>
 
-        <div className="relative mt-16 grid gap-6 md:grid-cols-3">
-          {/* Decorative connecting line */}
-          <div className="pointer-events-none absolute left-0 right-0 top-12 hidden h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent md:block" />
-          {STEPS.map((s) => (
-            <div
-              key={s.n}
-              className="group relative rounded-2xl border border-border/60 bg-card/60 p-7 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:border-primary/50 hover:shadow-glow"
-            >
-              <div className="flex items-center gap-4">
-                <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-glow">
-                  <s.icon className="h-6 w-6" />
-                </div>
-                <span className="font-display text-3xl text-gradient-gold">{s.n}</span>
+          <div className="mx-auto mt-9 flex max-w-md flex-col items-center justify-center gap-3 sm:flex-row sm:max-w-none">
+            <Link to="/signup" className="w-full sm:w-auto">
+              <Button size="lg" className="group h-12 w-full bg-gradient-violet px-7 text-base text-white shadow-glow hover:opacity-95 sm:w-auto">
+                Commencer gratuitement
+                <ArrowRight className="ml-1 h-4 w-4 transition group-hover:translate-x-0.5" />
+              </Button>
+            </Link>
+            <a href="#dashboard" className="w-full sm:w-auto">
+              <Button size="lg" variant="outline" className="h-12 w-full border-border px-7 text-base hover:bg-muted sm:w-auto">
+                <PlayCircle className="mr-1 h-4 w-4" />
+                Voir la démonstration
+              </Button>
+            </a>
+          </div>
+
+          <div className="mx-auto mt-10 flex max-w-2xl flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs uppercase tracking-[0.15em] text-muted-foreground">
+            <span className="flex items-center gap-1.5"><Star className="h-3.5 w-3.5 fill-primary text-primary" /> 4,9/5 · 2 400+ utilisateurs</span>
+            <span className="flex items-center gap-1.5"><Shield className="h-3.5 w-3.5 text-primary" /> RGPD · SOC 2</span>
+            <span className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-primary" /> Sans carte bancaire</span>
+          </div>
+
+          {/* Stats */}
+          <div className="mx-auto mt-16 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-4">
+            {[
+              { value: "2 400+", label: "Utilisateurs" },
+              { value: "120k", label: "Recettes générées" },
+              { value: "4,9/5", label: "Note moyenne" },
+              { value: "24/7", label: "Disponibilité" },
+            ].map((s) => (
+              <div key={s.label} className="bg-background px-6 py-8 text-center">
+                <div className="font-display text-3xl text-gradient-violet">{s.value}</div>
+                <div className="mt-1 text-xs uppercase tracking-[0.15em] text-muted-foreground">{s.label}</div>
               </div>
-              <h3 className="mt-6 text-xl font-medium">{s.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ============ POURQUOI CHEFIA ============ */}
-      <section id="features" className="border-y border-border/50 bg-card/30 py-28">
-        <div className="container-app">
-          <div className="text-center">
-            <span className="text-xs uppercase tracking-[0.2em] text-primary">— L'expérience</span>
-            <h2 className="mt-4 font-display text-5xl sm:text-6xl">
-              Pourquoi choisir <span className="italic text-gradient-gold">ChefIA</span>
-            </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">
-              Une plateforme premium, pensée comme un grand restaurant : chaque détail compte.
-            </p>
-          </div>
+      {/* ============ FEATURES ============ */}
+      <section id="features" className="border-t border-border bg-gradient-soft py-24">
+        <div className="container-app text-center">
+          <span className="section-eyebrow">— Fonctionnalités</span>
+          <h2 className="mt-4 font-display">Tout ce dont vous avez besoin, en un seul endroit</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground">
+            Une suite complète d'outils pensés pour les professionnels exigeants.
+          </p>
 
-          <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mx-auto mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f) => (
               <div
                 key={f.title}
-                className="group relative overflow-hidden rounded-2xl border border-border/60 bg-card p-8 shadow-card-premium transition-all duration-500 hover:-translate-y-1 hover:border-primary/40 hover:shadow-glow"
+                className="group rounded-2xl border border-border bg-card p-7 text-left shadow-card-premium transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-glow"
               >
-                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 ring-1 ring-primary/20 transition group-hover:scale-110 group-hover:bg-primary/15">
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 ring-1 ring-primary/20 transition group-hover:scale-110">
                   <f.icon className="h-5 w-5 text-primary" />
                 </div>
-                <h3 className="mt-6 text-xl font-medium">{f.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{f.text}</p>
+                <h3 className="mt-6">{f.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ============ STATS ============ */}
-      <section className="border-b border-border/50">
-        <div className="container-app grid grid-cols-2 gap-px bg-border/40 md:grid-cols-4">
-          {[
-            { value: "2 400+", label: "Chefs actifs" },
-            { value: "120k", label: "Recettes générées" },
-            { value: "4,9/5", label: "Note moyenne" },
-            { value: "24/7", label: "Chef IA disponible" },
-          ].map((s) => (
-            <div key={s.label} className="bg-background px-6 py-10 text-center">
-              <div className="font-display text-4xl text-gradient-gold">{s.value}</div>
-              <div className="mt-2 text-xs uppercase tracking-[0.15em] text-muted-foreground">{s.label}</div>
+      {/* ============ DASHBOARD PREVIEW ============ */}
+      <section id="dashboard" className="py-24">
+        <div className="container-app text-center">
+          <span className="section-eyebrow">— Aperçu du produit</span>
+          <h2 className="mt-4 font-display">Une expérience pensée pour la performance</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground">
+            Visualisez vos KPIs, suivez vos activités et restez en contrôle, en temps réel.
+          </p>
+
+          <div className="relative mx-auto mt-14 max-w-5xl">
+            <div
+              className="absolute -inset-4 -z-10 rounded-[2rem] opacity-40 blur-3xl"
+              style={{ background: "radial-gradient(60% 60% at 50% 40%, oklch(0.58 0.22 290 / 0.35), transparent 70%)" }}
+            />
+            <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-premium">
+              {/* Window chrome */}
+              <div className="flex items-center justify-between border-b border-border bg-muted/40 px-4 py-3">
+                <div className="flex gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-destructive/70" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-primary/60" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-accent/70" />
+                </div>
+                <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">chefia.app / dashboard</span>
+                <span className="text-[10px] text-primary">● en ligne</span>
+              </div>
+
+              <div className="grid gap-4 p-6 md:grid-cols-3">
+                {/* KPIs */}
+                {[
+                  { label: "Revenus", value: "48 290€", trend: "+12,4%" },
+                  { label: "Utilisateurs actifs", value: "2 481", trend: "+8,1%" },
+                  { label: "Conversion", value: "5,7%", trend: "+0,9 pt" },
+                ].map((k) => (
+                  <div key={k.label} className="rounded-xl border border-border bg-background p-4 text-left">
+                    <div className="text-xs uppercase tracking-wider text-muted-foreground">{k.label}</div>
+                    <div className="mt-2 font-display text-2xl text-ink">{k.value}</div>
+                    <div className="mt-1 inline-flex items-center gap-1 text-xs text-primary">
+                      <TrendingUp className="h-3 w-3" /> {k.trend}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="grid gap-4 px-6 pb-6 md:grid-cols-[2fr_1fr]">
+                {/* Chart */}
+                <div className="rounded-xl border border-border bg-background p-5 text-left">
+                  <div className="mb-4 flex items-center justify-between">
+                    <h4 className="text-sm font-medium text-ink">Performance · 7 derniers jours</h4>
+                    <span className="text-xs text-muted-foreground">+18%</span>
+                  </div>
+                  <svg viewBox="0 0 400 140" className="h-32 w-full">
+                    <defs>
+                      <linearGradient id="g" x1="0" x2="0" y1="0" y2="1">
+                        <stop offset="0%" stopColor="oklch(0.58 0.22 290)" stopOpacity="0.35" />
+                        <stop offset="100%" stopColor="oklch(0.58 0.22 290)" stopOpacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M0,100 L60,80 L120,90 L180,55 L240,65 L300,30 L360,40 L400,20 L400,140 L0,140 Z" fill="url(#g)" />
+                    <path d="M0,100 L60,80 L120,90 L180,55 L240,65 L300,30 L360,40 L400,20" fill="none" stroke="oklch(0.58 0.22 290)" strokeWidth="2.5" />
+                  </svg>
+                </div>
+
+                {/* Activity */}
+                <div className="rounded-xl border border-border bg-background p-5 text-left">
+                  <h4 className="mb-3 text-sm font-medium text-ink">Activité récente</h4>
+                  <ul className="space-y-3 text-xs">
+                    {[
+                      { who: "Camille", what: "a généré une recette", when: "il y a 2 min" },
+                      { who: "Thomas", what: "a complété un cours", when: "il y a 14 min" },
+                      { who: "Sofia", what: "a invité 3 membres", when: "il y a 1 h" },
+                    ].map((a, i) => (
+                      <li key={i} className="flex items-center gap-3">
+                        <span className="grid h-7 w-7 place-items-center rounded-full bg-primary/10 text-[10px] font-semibold text-primary">
+                          {a.who[0]}
+                        </span>
+                        <div className="flex-1">
+                          <div className="text-ink"><strong className="font-medium">{a.who}</strong> {a.what}</div>
+                          <div className="text-muted-foreground">{a.when}</div>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             </div>
-          ))}
+          </div>
         </div>
       </section>
 
-      {/* ============ CARROUSEL (Storytelling visuel) ============ */}
-      <section className="container-app py-24">
-        <div className="text-center">
-          <span className="text-xs uppercase tracking-[0.2em] text-primary">— L'histoire en images</span>
-          <h2 className="mt-4 font-display text-4xl sm:text-5xl">
-            Découvrez <span className="italic text-gradient-gold">ChefIA</span> en 7 slides
-          </h2>
+      {/* ============ BENEFITS ============ */}
+      <section className="border-t border-border bg-gradient-soft py-24">
+        <div className="container-app text-center">
+          <span className="section-eyebrow">— Avantages</span>
+          <h2 className="mt-4 font-display">Pourquoi les équipes nous choisissent</h2>
           <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground">
-            Glissez horizontalement.
+            Des résultats mesurables, dès les premières semaines.
           </p>
-        </div>
 
-        <div
-          data-testid="carousel"
-          className="mt-12 -mx-6 overflow-x-auto px-6 pb-6 [scroll-snap-type:x_mandatory]"
-        >
-          <div className="flex gap-5">
-            {CAROUSEL_SLIDES.map((s, i) => (
-              <Link
-                key={i}
-                to="/signup"
-                aria-label={s.alt}
-                data-testid="carousel-slide"
-                data-slide-index={i}
-                className="group relative block shrink-0 cursor-pointer overflow-hidden rounded-3xl border border-border/60 bg-card shadow-card-premium transition-all duration-500 hover:-translate-y-1 hover:border-primary/50 hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary [scroll-snap-align:center]"
-                style={{ width: "min(82vw, 460px)" }}
-              >
-                <img
-                  src={s.src}
-                  alt={s.alt}
-                  width={1080}
-                  height={1080}
-                  loading="lazy"
-                  draggable={false}
-                  className="pointer-events-none aspect-square w-full select-none object-cover"
-                />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-background/95 via-background/40 to-transparent px-5 py-4 text-xs uppercase tracking-[0.18em] text-muted-foreground">
-                  <span>{i + 1} / {CAROUSEL_SLIDES.length}</span>
-                  <span className="text-primary">ChefIA</span>
+          <div className="mx-auto mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {BENEFITS.map((b) => (
+              <div key={b.title} className="rounded-2xl border border-border bg-card p-7 text-center shadow-card-premium transition hover:-translate-y-1 hover:shadow-glow">
+                <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-violet text-white shadow-glow">
+                  <b.icon className="h-5 w-5" />
                 </div>
-              </Link>
+                <h3 className="mt-5">{b.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b.text}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ============ PREUVE SOCIALE ============ */}
-      <section className="border-y border-border/50 bg-card/30 py-24">
-        <div className="container-app">
-          <div className="text-center">
-            <span className="text-xs uppercase tracking-[0.2em] text-primary">— Ils en parlent</span>
-            <h2 className="mt-4 font-display text-4xl sm:text-5xl">
-              Pourquoi les utilisateurs <span className="italic text-gradient-gold">adorent ChefIA</span>
-            </h2>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
-              <span className="flex items-center gap-1.5">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-primary text-primary" />
-                ))}
-                <strong className="ml-1 text-foreground">4,9/5</strong> · 2 400+ avis
-              </span>
-              <span className="hidden sm:inline">·</span>
-              <span className="flex items-center gap-1.5"><Award className="h-4 w-4 text-primary" /> Conçu avec des chefs étoilés</span>
-              <span className="hidden sm:inline">·</span>
-              <span className="flex items-center gap-1.5"><Shield className="h-4 w-4 text-primary" /> Données sécurisées</span>
-            </div>
-          </div>
+      {/* ============ TESTIMONIALS ============ */}
+      <section className="py-24">
+        <div className="container-app text-center">
+          <span className="section-eyebrow">— Témoignages</span>
+          <h2 className="mt-4 font-display">Ils nous font confiance</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground">
+            Plus de 2 400 professionnels utilisent ChefIA au quotidien.
+          </p>
 
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mx-auto mt-14 grid gap-6 md:grid-cols-3">
             {TESTIMONIALS.map((t) => (
-              <figure
-                key={t.name}
-                className="relative rounded-2xl border border-border/60 bg-background p-7 shadow-card-premium transition hover:-translate-y-1 hover:border-primary/40"
-              >
-                <div className="flex gap-1 text-primary">
+              <figure key={t.name} className="flex h-full flex-col rounded-2xl border border-border bg-card p-7 text-left shadow-card-premium">
+                <div className="flex gap-0.5 text-primary">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star key={i} className="h-4 w-4 fill-current" />
                   ))}
                 </div>
-                <blockquote className="mt-4 font-display text-lg leading-snug">
-                  « {t.quote} »
-                </blockquote>
-                <figcaption className="mt-5 border-t border-border/50 pt-4 text-sm">
-                  <div className="font-medium">{t.name}</div>
-                  <div className="text-muted-foreground">{t.role}</div>
+                <blockquote className="mt-4 flex-1 text-base leading-relaxed text-ink">"{t.quote}"</blockquote>
+                <figcaption className="mt-6 flex items-center gap-3 border-t border-border pt-4">
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-violet text-sm font-semibold text-white">
+                    {t.name[0]}
+                  </span>
+                  <div>
+                    <div className="text-sm font-medium text-ink">{t.name}</div>
+                    <div className="text-xs text-muted-foreground">{t.role}</div>
+                  </div>
                 </figcaption>
               </figure>
             ))}
@@ -428,153 +393,175 @@ function Landing() {
       </section>
 
       {/* ============ PRICING ============ */}
-      <section id="pricing" className="py-28">
-        <div className="container-app">
-          <div className="text-center">
-            <span className="text-xs uppercase tracking-[0.2em] text-primary">— Tarification</span>
-            <h2 className="mt-4 font-display text-5xl sm:text-6xl">
-              Choisissez votre <span className="italic text-gradient-gold">menu</span>
-            </h2>
-            <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">
-              Commencez gratuitement. Évoluez quand vous êtes prêt. Annulez à tout moment.
-            </p>
+      <section id="pricing" className="border-t border-border bg-gradient-soft py-24">
+        <div className="container-app text-center">
+          <span className="section-eyebrow">— Tarification</span>
+          <h2 className="mt-4 font-display">Des plans simples, transparents</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground">
+            Commencez gratuitement, évoluez à votre rythme.
+          </p>
+
+          <div className="mx-auto mt-14 grid max-w-5xl gap-6 lg:grid-cols-3">
+            {PLANS.map((p) => (
+              <div
+                key={p.name}
+                className={`relative flex flex-col rounded-2xl border p-8 text-left ${
+                  p.highlighted
+                    ? "border-primary bg-card shadow-glow lg:scale-105"
+                    : "border-border bg-card shadow-card-premium"
+                }`}
+              >
+                {p.highlighted && (
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-violet px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white shadow-glow">
+                    Populaire
+                  </span>
+                )}
+                <h3 className="text-xl">{p.name}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{p.desc}</p>
+                <div className="mt-5 flex items-baseline gap-1">
+                  <span className="font-display text-4xl text-ink">{p.price}</span>
+                  <span className="text-sm text-muted-foreground">{p.period}</span>
+                </div>
+                <ul className="mt-6 flex-1 space-y-3 text-sm">
+                  {p.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2 text-ink/90">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <Link to="/signup" className="mt-8">
+                  <Button
+                    className={`w-full ${
+                      p.highlighted
+                        ? "bg-gradient-violet text-white shadow-glow hover:opacity-95"
+                        : "bg-ink text-white hover:opacity-90"
+                    }`}
+                  >
+                    {p.cta}
+                  </Button>
+                </Link>
+              </div>
+            ))}
           </div>
+        </div>
+      </section>
 
-          <div className="mt-16 grid gap-6 md:grid-cols-3">
-            <div className="flex flex-col rounded-2xl border border-border/60 bg-card p-8 shadow-card-premium">
-              <h3 className="font-display text-2xl">Découverte</h3>
-              <p className="mt-1 text-sm text-muted-foreground">Pour goûter</p>
-              <div className="mt-8 flex items-baseline gap-1">
-                <span className="font-display text-6xl">0€</span>
-                <span className="text-muted-foreground">/mois</span>
-              </div>
-              <ul className="mt-8 space-y-3 text-sm">
-                {["3 requêtes Chef IA / jour", "Accès aux cours gratuits", "Carnet de recettes"].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> {item}
-                  </li>
-                ))}
-              </ul>
-              <Link to="/signup" className="mt-auto block pt-8">
-                <Button variant="outline" className="w-full border-border/70">Créer mon compte</Button>
-              </Link>
-            </div>
+      {/* ============ FAQ ============ */}
+      <section className="py-24">
+        <div className="container-app text-center">
+          <span className="section-eyebrow">— FAQ</span>
+          <h2 className="mt-4 font-display">Questions fréquentes</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground">
+            Tout ce qu'il faut savoir avant de commencer.
+          </p>
 
-            <div className="relative flex flex-col rounded-2xl border-2 border-primary/60 bg-gradient-to-b from-card to-card/40 p-8 shadow-premium md:-translate-y-3">
-              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary to-transparent" />
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-gold px-4 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-primary-foreground shadow-glow">
-                Le plus populaire
-              </span>
-              <h3 className="font-display text-2xl">Premium</h3>
-              <p className="mt-1 text-sm text-muted-foreground">Pour les vrais passionnés</p>
-              <div className="mt-8 flex items-baseline gap-1">
-                <span className="font-display text-6xl text-gradient-gold">9,99€</span>
-                <span className="text-muted-foreground">/mois</span>
-              </div>
-              <p className="mt-1 text-xs text-muted-foreground">ou 99€/an · 2 mois offerts</p>
-              <ul className="mt-8 space-y-3 text-sm">
-                {[
-                  "Chef IA illimité",
-                  "Toutes les Masterclasses premium",
-                  "Nouveaux cours chaque mois",
-                  "Planificateur de menus",
-                  "Support prioritaire",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> {item}
-                  </li>
-                ))}
-              </ul>
-              <Link to="/signup" className="mt-auto block pt-8">
-                <Button className="w-full shadow-glow">Passer Premium</Button>
-              </Link>
-            </div>
-
-            <div className="flex flex-col rounded-2xl border border-border/60 bg-card p-8 shadow-card-premium">
-              <h3 className="font-display text-2xl">Business</h3>
-              <p className="mt-1 text-sm text-muted-foreground">Pour les professionnels</p>
-              <div className="mt-8 flex items-baseline gap-1">
-                <span className="font-display text-6xl">29,99€</span>
-                <span className="text-muted-foreground">/mois</span>
-              </div>
-              <p className="mt-1 text-xs text-muted-foreground">ou 299€/an · 2 mois offerts</p>
-              <ul className="mt-8 space-y-3 text-sm">
-                {[
-                  "Tout Premium inclus",
-                  "Comptes équipe (5 utilisateurs)",
-                  "Création de menus pro",
-                  "Calcul de coûts & marges",
-                  "Support dédié",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> {item}
-                  </li>
-                ))}
-              </ul>
-              <Link to="/signup" className="mt-auto block pt-8">
-                <Button variant="outline" className="w-full border-border/70">Contacter l'équipe</Button>
-              </Link>
-            </div>
+          <div className="mx-auto mt-12 max-w-3xl space-y-3 text-left">
+            {FAQS.map((f, i) => {
+              const isOpen = openFaq === i;
+              return (
+                <div key={i} className="overflow-hidden rounded-xl border border-border bg-card shadow-card-premium">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : i)}
+                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition hover:bg-muted/30"
+                    aria-expanded={isOpen}
+                  >
+                    <span className="font-medium text-ink">{f.q}</span>
+                    <ChevronDown
+                      className={`h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-300 ${isOpen ? "rotate-180 text-primary" : ""}`}
+                    />
+                  </button>
+                  <div
+                    className={`grid transition-all duration-300 ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="px-6 pb-5 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* ============ CTA FINAL ============ */}
-      <section className="relative overflow-hidden border-t border-border/60 py-28">
-        <img
-          src={heroChef}
-          alt=""
-          aria-hidden
-          className="absolute inset-0 -z-10 h-full w-full object-cover opacity-20"
-        />
-        <div
-          className="absolute inset-0 -z-10"
-          style={{
-            background:
-              "radial-gradient(ellipse at center, oklch(0.74 0.19 48 / 0.25), transparent 60%), linear-gradient(180deg, oklch(0.10 0.005 80 / 0.85), oklch(0.10 0.005 80 / 0.98))",
-          }}
-        />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
-
-        <div className="container-app max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-primary backdrop-blur">
-            <Sparkles className="h-3.5 w-3.5" /> Démarrage immédiat
-          </span>
-          <h2 className="mt-6 font-display text-5xl sm:text-6xl">
-            Prêt à <span className="italic text-gradient-gold">transformer</span> votre façon de cuisiner ?
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">
-            Rejoignez ChefIA et découvrez une nouvelle manière d'apprendre, de créer et de cuisiner
-            grâce à l'intelligence artificielle.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <Link to="/signup">
-              <Button size="lg" className="h-12 px-8 text-base shadow-glow">
-                Commencer gratuitement
-                <ArrowRight className="ml-1 h-4 w-4" />
-              </Button>
-            </Link>
-            <a href="#features">
-              <Button size="lg" variant="outline" className="h-12 border-primary/30 px-7 text-base hover:bg-primary/5">
-                Découvrir les fonctionnalités
-              </Button>
-            </a>
-          </div>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs uppercase tracking-[0.15em] text-muted-foreground">
-            <span className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-primary" /> Sans carte bancaire</span>
-            <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5 text-primary" /> Prêt en 1 min</span>
-            <span className="flex items-center gap-1.5"><Shield className="h-3.5 w-3.5 text-primary" /> Annulez à tout moment</span>
+      <section className="container-app py-20">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-hero px-8 py-16 text-center shadow-premium sm:px-16">
+          <div className="absolute inset-0 opacity-30" style={{ background: "radial-gradient(circle at 30% 20%, white, transparent 50%)" }} />
+          <div className="relative">
+            <h2 className="font-display text-white">Prêt à transformer votre productivité ?</h2>
+            <p className="mx-auto mt-4 max-w-xl text-base text-white/85">
+              Rejoignez les milliers d'équipes qui ont déjà choisi ChefIA. Sans engagement.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <Link to="/signup">
+                <Button size="lg" className="h-12 bg-white px-7 text-base text-ink hover:bg-white/90">
+                  Commencer gratuitement
+                  <ArrowRight className="ml-1 h-4 w-4" />
+                </Button>
+              </Link>
+              <Link to="/pricing">
+                <Button size="lg" variant="outline" className="h-12 border-white/30 bg-transparent px-7 text-base text-white hover:bg-white/10">
+                  Voir les tarifs
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <footer className="border-t border-border/60 py-10">
-        <div className="container-app flex flex-col items-center justify-between gap-4 text-sm text-muted-foreground sm:flex-row">
-          <div className="flex items-center gap-2 font-display text-lg">
-            <ChefHat className="h-5 w-5 text-primary" />
-            Chef <span className="text-gradient-gold">IA</span>
+      {/* ============ FOOTER ============ */}
+      <footer id="contact" className="border-t border-border bg-gradient-soft">
+        <div className="container-app py-16">
+          <div className="grid gap-10 md:grid-cols-4">
+            <div className="md:col-span-2">
+              <Link to="/" className="flex items-center gap-2 font-display text-xl font-semibold text-ink">
+                <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-violet shadow-glow">
+                  <ChefHat className="h-4 w-4 text-white" />
+                </span>
+                Chef<span className="text-gradient-violet">IA</span>
+              </Link>
+              <p className="mt-4 max-w-sm text-sm text-muted-foreground">
+                La plateforme SaaS premium qui transforme votre productivité grâce à l'IA.
+              </p>
+              <div className="mt-5 flex gap-3">
+                {[Twitter, Linkedin, Github].map((Icon, i) => (
+                  <a
+                    key={i}
+                    href="#"
+                    aria-label="Réseau social"
+                    className="grid h-9 w-9 place-items-center rounded-lg border border-border text-muted-foreground transition hover:border-primary hover:text-primary"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h4 className="text-sm font-semibold text-ink">Produit</h4>
+              <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+                <li><a href="#features" className="hover:text-ink">Fonctionnalités</a></li>
+                <li><a href="#pricing" className="hover:text-ink">Tarification</a></li>
+                <li><a href="#dashboard" className="hover:text-ink">Dashboard</a></li>
+                <li><Link to="/login" className="hover:text-ink">Connexion</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="text-sm font-semibold text-ink">Légal</h4>
+              <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+                <li><a href="#" className="hover:text-ink">Conditions d'utilisation</a></li>
+                <li><a href="#" className="hover:text-ink">Politique de confidentialité</a></li>
+                <li><a href="#" className="hover:text-ink">Cookies</a></li>
+                <li><a href="#contact" className="hover:text-ink">Contact</a></li>
+              </ul>
+            </div>
           </div>
-          <p>© {new Date().getFullYear()} Chef IA — La cuisine, élevée par l'IA.</p>
+          <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
+            <span>© {new Date().getFullYear()} ChefIA. Tous droits réservés.</span>
+            <span>Conçu avec soin · Hébergé en Europe</span>
+          </div>
         </div>
       </footer>
     </div>
